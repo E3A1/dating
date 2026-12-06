@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#30101b">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Eine kleine Einladung für uns zwei.">
+  <title>Für uns zwei</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="mail-config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="invitation">
+    <div class="cover" aria-hidden="true"></div>
+
+    <div class="letter">
+      <section id="welcome" class="panel" aria-labelledby="question">
+        <div class="ornament" aria-hidden="true"><span>♥</span></div>
+        <h1 id="question">Hast du Lust, <em>etwas zu unternehmen?</em></h1>
+        <p>Ich würde gern Zeit mit dir verbringen.</p>
+        <div class="response">
+          <button type="button" class="primary" id="say-yes">Ja, sehr gern <span aria-hidden="true">♡</span></button>
+          <div class="no-lane" id="no-lane">
+            <button type="button" id="say-no" tabindex="-1" aria-disabled="true">Nein</button>
+          </div>
+        </div>
+        <noscript>Bitte aktiviere JavaScript, um auf die Einladung zu antworten.</noscript>
+      </section>
+
+      <section id="details" class="panel" aria-labelledby="plan" hidden>
+        <button type="button" class="back" id="go-back"><span aria-hidden="true">←</span> Zur Einladung</button>
+        <h2 id="plan" tabindex="-1">Unser <em>Date</em></h2>
+
+        <form id="date-form" method="post">
+          <label for="date">Welcher Tag passt dir?</label>
+          <input type="date" name="date" id="date" required>
+
+          <fieldset>
+            <legend>Worauf hast du Lust?</legend>
+            <div class="choices">
+              <label><input type="radio" name="activity" value="Kaffee trinken" required><span>Kaffee trinken</span></label>
+              <label><input type="radio" name="activity" value="Spazieren gehen"><span>Spazieren gehen</span></label>
+              <label><input type="radio" name="activity" value="Zusammen essen"><span>Zusammen essen</span></label>
+              <label><input type="radio" name="activity" value="Ins Kino"><span>Ins Kino</span></label>
+              <label><input type="radio" name="activity" value="custom"><span>Eigener Vorschlag</span></label>
+            </div>
+            <div class="custom-activity" id="custom-activity" hidden>
+              <label for="suggestion">Deine Idee</label>
+              <textarea name="suggestion" id="suggestion" rows="2" maxlength="300" disabled></textarea>
+            </div>
+          </fieldset>
+
+          <div class="contact">
+            <div>
+              <label for="guest-name">Dein Name</label>
+              <input type="text" name="name" id="guest-name" autocomplete="name" maxlength="100" required>
+            </div>
+            <div>
+              <label for="guest-email">Deine E-Mail</label>
+              <input type="email" name="email" id="guest-email" autocomplete="email" maxlength="254" required>
+            </div>
+          </div>
+
+          <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+          <p class="privacy" id="mail-privacy" hidden>Deine Antwort wird über <a href="https://web3forms.com/privacy">Web3Forms</a> per E-Mail an Eray weitergeleitet.</p>
+          <button class="primary send" type="submit" id="send-answer" disabled>Vorschlag senden <span aria-hidden="true">♡</span></button>
+          <p class="status" id="send-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="confirmation" class="panel" aria-labelledby="thanks" hidden>
+        <div class="ornament" aria-hidden="true"><span>♥</span></div>
+        <h2 id="thanks" tabindex="-1">Ich freu mich!</h2>
+        <p>Dein Vorschlag ist auf dem Weg zu Eray.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
